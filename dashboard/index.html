@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Topology Drift Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="title-bar">
+        <p class="eyebrow">Embedding Drift Lab</p>
+        <h1>Monitor manifold collapse, not just mean drift.</h1>
+      </section>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="lede">
+            Start the simulation to send synthetic inference traffic from a topology-drifted
+            embedding window. The amber control lines show a classic mean-shift scenario;
+            the cyan lines show live traffic whose marginals still look normal while the
+            neighborhood graph falls apart.
+          </p>
+          <div class="hero-note">
+            <p class="eyebrow">Readout</p>
+            <p id="headline" class="headline">
+              Click the button to begin streaming drifted embeddings into the current window.
+            </p>
+          </div>
+          <div class="status-strip hero-status-strip">
+            <article class="status-card">
+              <p class="label">Live traffic</p>
+              <p id="trafficCount" class="value">0</p>
+              <p class="subtle">queries processed from the topology-drifted window</p>
+            </article>
+            <article class="status-card">
+              <p class="label">KS reject ratio</p>
+              <p id="ksReject" class="value">0.000</p>
+              <p class="subtle">univariate alarm rate on 768 embedding dimensions</p>
+            </article>
+            <article class="status-card">
+              <p class="label">Cross-window edges</p>
+              <p id="crossEdges" class="value">0.000</p>
+              <p class="subtle">fraction of graph edges that still connect baseline to live traffic</p>
+            </article>
+            <article class="status-card">
+              <p class="label">Connected components</p>
+              <p id="components" class="value">0</p>
+              <p class="subtle">if this jumps above 1, the manifold has fragmented</p>
+            </article>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-actions">
+            <button id="startButton" class="start-button">Simulate Inference Traffic</button>
+            <p class="helper">
+              Each tick adds another batch of drifted embeddings to the live window. Run it
+              again any time to replay the separation.
+            </p>
+          </div>
+          <div class="hero-graphs">
+            <article class="panel hero-graph-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Scalar checks</p>
+                  <h3>Mean drift stays deceptively calm</h3>
+                </div>
+                <p class="legend-note">
+                  <span>Amber = mean-shift control</span>
+                  <span>Cyan = live topology drift signal</span>
+                </p>
+              </div>
+              <canvas id="scalarChart" width="760" height="220"></canvas>
+              <div class="callouts">
+                <p><span>Mean L2 distance</span><strong id="meanDistance">0.000</strong></p>
+                <p><span>Median KS p-value</span><strong id="medianP">1.000</strong></p>
+              </div>
+            </article>
+
+            <article class="panel hero-graph-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Graph topology</p>
+                  <h3>Neighborhood structure catches the failure mode</h3>
+                </div>
+                <p class="legend-note">The live graph should become label-assortative and fragmented.</p>
+              </div>
+              <canvas id="topologyChart" width="760" height="220"></canvas>
+              <div class="callouts">
+                <p><span>Neighbor overlap</span><strong id="overlapRatio">0.000</strong></p>
+                <p><span>Fragmentation eigengap</span><strong id="eigengap">0.000</strong></p>
+              </div>
+            </article>
+          </div>
+          <div class="hero-extras">
+            <article class="panel hero-extra-panel projection-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Projection</p>
+                  <h3>Baseline vs live local geometry</h3>
+                </div>
+                <p class="legend-note">2D PCA of sampled embeddings from the pooled reference/current window.</p>
+              </div>
+              <canvas id="projectionChart" width="760" height="250"></canvas>
+            </article>
+
+            <article class="panel hero-extra-panel evidence-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Evidence log</p>
+                  <h3>Why mean drift is not enough here</h3>
+                </div>
+              </div>
+              <div id="evidenceTable" class="evidence-table"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+  </html>
